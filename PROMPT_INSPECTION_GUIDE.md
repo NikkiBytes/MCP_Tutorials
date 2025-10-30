@@ -152,3 +152,30 @@ python test_mcp_client.py
 - MCP Protocol Specification: https://modelcontextprotocol.io/
 - AWS Labs OpenAPI MCP Server: https://github.com/awslabs/openapi-mcp-server
 - SmartAPI Documentation: https://smart-api.info/
+
+---
+Prompts vs Tools—here's the difference:
+
+Tools (what you have):
+•  Callable functions the LLM can invoke
+•  Used when you want the LLM to do something (call an API)
+•  Example: "search for gene X" → calls the tool
+
+Prompts (what you don't have):
+•  Pre-written instructions/examples for the LLM
+•  Used to guide the LLM on how to use tools or approach tasks
+•  Example: "Here's how to search genes: use the gene_search tool with parameters..."
+
+Benefits of prompts for smartapi-mcp:
+1. Better LLM guidance - Tells Claude/GPT "here's the right way to use these bioinformatics APIs"
+2. Consistency - Ensures LLMs follow best practices for your specific APIs
+3. Complex workflows - "Here's how to chain multiple API calls to answer biological questions"
+4. User-friendly - Users can select a prompt like "Find gene interactions" instead of figuring out tool combinations
+
+Do you need them?
+•  No if: Users just want to call API tools directly
+•  Yes if: You want LLMs to understand how to use the APIs effectively, especially for complex bioinformatics queries
+
+For smartapi-mcp specifically, since it's auto-generating from OpenAPI specs, tools alone are probably sufficient. Prompts would add value mainly if you want to teach users/LLMs recommended workflows for specific domains.
+
+What's your use case?
